@@ -1,3 +1,5 @@
+#include "../include/givenA3.h"
+
 int deleteASongGivenId(A3Song **headLL, int givenSongId) {
     A3Song *temp = *headLL;
     A3Song *prev = NULL;
@@ -29,5 +31,7 @@ int deleteASongGivenId(A3Song **headLL, int givenSongId) {
     // Unlink the node from the linked list
     prev->nextSong = temp->nextSong;
     free(temp);
+    
     return 1;
+
 }
