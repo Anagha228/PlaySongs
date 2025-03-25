@@ -4,7 +4,7 @@
 int playSongGivenId(A3Song *headLL, int givenSongId) {
     if (headLL == NULL) {
         printf("List is empty.\n");
-        return 1;
+        //return 1;
     }
 
     while (headLL != NULL) {
@@ -26,6 +26,6 @@ int playSongGivenId(A3Song *headLL, int givenSongId) {
         headLL = headLL->nextSong;
     }
 
-    printf("Song ID %d not found.\n", givenSongId);
-    return 0;
+    printf("\nNo song found!!\n", givenSongId);
+    return -1;
 }

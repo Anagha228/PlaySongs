@@ -29,18 +29,18 @@ int countNotesInASong(A3Song *headLL, int givenSongId, char whichNote[4]){
                 if(strcmp(headLL->songNotes[x], whichNote)==0){
                     counter++;
                 }
-            
             }
-            printf("There are %d notes of %s", counter, whichNote);
-            printf("Number of times the note appears: %d", counter);
+            if (counter == 0){
+                printf("\nSong not found!!");
+                return -1;
+            }
+            //printf("There are %d notes of %s\n", counter, whichNote);
+            printf("\nNumber of times the note appears: %d", counter);
             return 1;
         }
         headLL = headLL->nextSong;
     }
 
-    printf("Song ID %d not found.\n", givenSongId);
+    printf("\nSong not found!!");
     return -1;
-
-
-
 }

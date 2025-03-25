@@ -3,26 +3,38 @@
 bool addNewSong(A3Song **headLL, int beginOrEnd){
     char *notesArray[7] = {"do", "re", "mi", "fa", "sol", "la", "ti"};
     int randomNumber;
+    A3Song *newNode = malloc(sizeof(A3Song));
+
+    if (!newNode) { 
+        printf("Memory allocation failed!\n");
+        return false; 
+    }
+
+    printf("Song Name: ");
+    getchar();
+    fgets(newNode->songName, MAX_LENGTH, stdin);
+    //newNode->songName[strlen(newNode->songName) -1];
+    newNode->songName[strcspn(newNode->songName, "\n")] = '\0';
+    
+    while (*headLL != NULL) {
+        if (strcmp((*headLL)->songName, newNode->songName)==0) {
+            newNode->songId= (*headLL)->songId +1;
+        }else {
+            newNode->songId = strlen(newNode->songName) + rand() % 1000;
+        }
+        *headLL = (*headLL)->nextSong;
+    }
+
     // Seed the random number generator with the current time
     srand(time(NULL));
         if (beginOrEnd == 1){
-            A3Song *newNode = malloc(sizeof(A3Song));
-            if (!newNode) { 
-                printf("Memory allocation failed!\n");
-                return false; 
-            }
-
-            printf("Song Name: ");
-            scanf("%s", newNode->songName);
             // Generate a random number between 0 and 6
-            newNode->songId = strlen(newNode->songName) + rand() % 1000;
+            // newNode->songId = strlen(newNode->songName) + rand() % 1000;
 
             for (int x = 0;x<21;x++) {
-                // Generate a random number between 0 and 6
+            //Generate a random number between 0 and 6
                 randomNumber = rand() % 7;
-
                 strcpy(newNode->songNotes[x], notesArray[randomNumber]);
-            
             }
             
             printf("\n\nSong ID: %d",newNode->songId);
@@ -37,7 +49,7 @@ bool addNewSong(A3Song **headLL, int beginOrEnd){
                 }
             }
 
-            printf("\nSong added at the Beginning!");
+            printf("\n\nSong added at the Beginning!");
 
             newNode->nextSong = *headLL; 
             *headLL = newNode; 
@@ -45,24 +57,13 @@ bool addNewSong(A3Song **headLL, int beginOrEnd){
             return true;
         }
 
-        if (beginOrEnd == 2){ //Add at the End
-
-            A3Song *newNode = malloc(sizeof(A3Song));
-            if (!newNode) { 
-                printf("Memory allocation failed!\n");
-                return false; 
-            }
-
-            printf("Song Name: ");
-            scanf("%s", newNode->songName);
-            newNode->songId = strlen(newNode->songName) + rand() % 1000;
+        else if (beginOrEnd == 2){ //Add at the End
+            // newNode->songId = strlen(newNode->songName) + rand() % 1000;
 
             for (int x = 0;x<21;x++) {
-                // Generate a random number between 0 and 6
+            //Generate a random number between 0 and 6
                 randomNumber = rand() % 7;
-
                 strcpy(newNode->songNotes[x], notesArray[randomNumber]);
-            
             }
             
             printf("\n\nSong ID: %d",newNode->songId);
@@ -77,7 +78,7 @@ bool addNewSong(A3Song **headLL, int beginOrEnd){
                 }
             }
 
-            printf("\nSong added at the end");
+            printf("\n\nSong added at the end");
 
             newNode->nextSong = NULL;
 
@@ -92,6 +93,11 @@ bool addNewSong(A3Song **headLL, int beginOrEnd){
             }
             return true;
         }
+        
+        else {
+            printf("\nInvalid beginOrEnd value passed!!.\n");
+        }
+
     return false;
     
 }

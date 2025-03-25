@@ -6,8 +6,10 @@ int main() {
     int beginOrEnd;
     int x=0;
     int songId;
+    char fileName[MAX_LENGTH] = "MusicalTunes.csv";
     char songName[MAX_LENGTH];
     char noteName[NOTE_LENGTH];
+    
     do{    
         printf("\n======================================================");
         printf("\n1. Create a new playlist");
@@ -22,40 +24,40 @@ int main() {
         printf("\n======================================================");
         printf("\nEnter your Choice: ");
         scanf("%s",choice);
-
+        // validating type 
+        if (!isdigit(choice[0])){
+            printf("Invalid Type!!");
+        } else if (atoi(choice) > 10 || atoi(choice) < 1){
+            printf("Invalid Choice!!\n");
+        }
+        // choices start:-
         if (atoi(choice) == 1) {
-            createPlayList(&headLL,"MusicalTunes.csv");
+            x = createPlayList(&headLL,fileName);
+            printf("Number of songs in the playlist: %d\n", x);
         }
         if (atoi(choice) == 2) {
-            
-            do{
-                printf("Enter the value for beginOrEnd: ");
-                scanf("%d",&beginOrEnd);
-                // x++;
-                // if (x>1){
-                //     printf("Invalid beginOrEnd value passed!!");
-                // }
-            }while (beginOrEnd <1 || beginOrEnd > 2);
-            
+            printf("Enter the value for beginOrEnd: ");
+            scanf("%d",&beginOrEnd);
             addNewSong(&headLL,beginOrEnd);
         }
         if (atoi(choice) == 3) {
             playPlayList(headLL);
         }
         if (atoi(choice) == 4) { 
-            printf("\nEnter song id: ");
+            printf("Enter the id of the song you want to play:");
             scanf("%d", &songId);
             playSongGivenId(headLL, songId);
         }
         if (atoi(choice) == 5) {
             getchar();
-            printf("\nEnter song name: ");
+            printf("Enter the name of the song you want to play: ");
             //fgets(buffer, sizeof(buffer), stdin)
             fgets(songName, MAX_LENGTH, stdin);
             songName[strcspn(songName, "\n")] = '\0';
             playSongGivenName(headLL, songName);
         }
         if (atoi(choice) == 6){
+            
             printf("Enter the id of the song you want to count the notes in: ");
             scanf("%d", &songId);
             getchar();
@@ -65,38 +67,19 @@ int main() {
             countNotesInASong(headLL, songId, noteName);
         } 
         if (atoi(choice) == 7) { 
-            printf("\nEnter song id to delete: ");
+            printf("Enter song id to delete: ");
             scanf("%d", &songId);
             if (deleteASongGivenId(&headLL, songId)) {
-                printf("Deleted song with ID %d.\n", songId);
-                printf("\n\nSong ID: %d",headLL->songId);
-                printf("\nSong Name: %s", headLL->songName);
-                printf("\nSong Notes: \n");
-                for (int x=0;x<21;x++){
-                    if (x==0) {
-                        printf("%s", headLL->songNotes[x]);
-                    }
-                    else {
-                        printf(".%s", headLL->songNotes[x]);
-                    }
-                }
+                printf("\nSong Deleted!");
             } else {
-            printf("Song with ID %d not found.\n", songId);
+                printf("\nSong not found!!", songId);
             }
-    }
-    if (atoi(choice) == 8) {
+        }
+        if (atoi(choice) == 8) {
             deletePlayList(&headLL);
         }
-    } while (atoi(choice) < 9);
-
-    //printf("create playlist:-\n");
+    } while (atoi(choice) != 9);
     
-    //printf("\n\nMain - Head Song Name: %s\n", headLL->songName);
-    //printPlayList(headLL);
-
-    
-
-
     return 0;
 
 

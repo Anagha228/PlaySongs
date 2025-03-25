@@ -25,7 +25,7 @@ int deleteASongGivenId(A3Song **headLL, int givenSongId) {
 
     // If the given song ID was not found
     if (temp == NULL) {
-        return 0;
+        return -1;
     }
 
     // Unlink the node from the linked list

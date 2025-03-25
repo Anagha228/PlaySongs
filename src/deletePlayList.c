@@ -14,5 +14,5 @@ void deletePlayList(A3Song **headLL){
         free(temp);
     }
 
-    printf("Playlist deleted.\n");
+    printf("Deleting Playlist ♫♫♫\n");
 }

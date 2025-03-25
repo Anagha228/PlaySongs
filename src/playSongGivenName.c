@@ -4,11 +4,11 @@
 int playSongGivenName(A3Song *headLL, char givenSongName[MAX_LENGTH]) {
     if (headLL == NULL) {
         printf("List is empty.\n");
-        return 1;
+        //return 1;
     }
-
+    
     while (headLL != NULL) {
-        if (strcmp(headLL->songName, givenSongName)==0) {
+        if (strcasecmp(headLL->songName, givenSongName)==0) {
             //printf("Found: %d\n", headLL->songId);
             printf("\n\nSong ID: %d",headLL->songId);
             printf("\nSong Name: %s", headLL->songName);
@@ -26,6 +26,6 @@ int playSongGivenName(A3Song *headLL, char givenSongName[MAX_LENGTH]) {
         headLL = headLL->nextSong;
     }
 
-    printf("Song Name %s not found.\n", givenSongName);
-    return 0;
+    printf("\nNo song found!!\n");
+    return -1;
 }

@@ -19,6 +19,7 @@ void playPlayList(A3Song *headLL){
                 printf(".%s", headLL->songNotes[x]);
             }
         }
+        
         headLL = headLL->nextSong;
     }
     
