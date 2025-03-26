@@ -6,9 +6,10 @@ int main() {
     int beginOrEnd;
     int x=0;
     int songId;
-    char fileName[MAX_LENGTH] = "MusicalTunes.csv";
+    char fileName[MAX_LENGTH] = "musicalNotes3.csv";
     char songName[MAX_LENGTH];
     char noteName[NOTE_LENGTH];
+    int counter;
     
     do{    
         printf("\n======================================================");
@@ -64,7 +65,8 @@ int main() {
             printf("Enter the note you want to count: ");
             fgets(noteName, NOTE_LENGTH, stdin);
             noteName[strcspn(noteName, "\n")] = '\0';
-            countNotesInASong(headLL, songId, noteName);
+            counter = countNotesInASong(headLL, songId, noteName);
+            printf("\nNumber of times the note appears: %d", counter);
         } 
         if (atoi(choice) == 7) { 
             printf("Enter song id to delete: ");
@@ -84,19 +86,3 @@ int main() {
 
 
 }
-
-
-void printPlayList(A3Song *headLL){
-    if (headLL == NULL) {
-        printf("List is empty.\n");
-        return;
-    }
-
-    printf("Linked List: ");
-    while (headLL != NULL) {
-        printf("\nSong ID %d Song Name - %s",headLL->songId , headLL->songName);
-        headLL = headLL->nextSong;
-    }
-    printf("NULL\n");
-}
-

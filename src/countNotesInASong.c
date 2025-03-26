@@ -16,7 +16,7 @@ int countNotesInASong(A3Song *headLL, int givenSongId, char whichNote[4]){
 
     if (headLL == NULL) {
         printf("List is empty.\n");
-        return 1;
+        //return 1;
     }
 
     while (headLL != NULL) {
@@ -32,11 +32,11 @@ int countNotesInASong(A3Song *headLL, int givenSongId, char whichNote[4]){
             }
             if (counter == 0){
                 printf("\nSong not found!!");
-                return -1;
+                return counter;
             }
             //printf("There are %d notes of %s\n", counter, whichNote);
-            printf("\nNumber of times the note appears: %d", counter);
-            return 1;
+            
+            return counter;
         }
         headLL = headLL->nextSong;
     }
