@@ -6,7 +6,7 @@ int main() {
     int beginOrEnd;
     int x=0;
     int songId;
-    char fileName[MAX_LENGTH] = "musicalNotes3.csv";
+    char fileName[MAX_LENGTH] = "MusicalTunes.csv";
     char songName[MAX_LENGTH];
     char noteName[NOTE_LENGTH];
     int counter;
