@@ -4,6 +4,7 @@ int createPlayList(A3Song **headLL, char fileName[MAX_LENGTH]) {
     char allData[10000];
     int x = 0;
     char *token;
+    int songIdIsNotUnique = 1;
     FILE *fptr = fopen(fileName, "r");
     A3Song *ptr, *newNode;
 
@@ -36,14 +37,25 @@ int createPlayList(A3Song **headLL, char fileName[MAX_LENGTH]) {
         }
         strcpy(newNode->songName, token);
 
-        newNode->songId = strlen(token) + (rand() % 1000) + 1;
+        songIdIsNotUnique=1;
+        while (songIdIsNotUnique == 1) {
+            newNode->songId = strlen(token) + (rand() % 1000) + 1;
 
-        A3Song *temp = *headLL;
-        while (temp != NULL) {
-            if (temp->songId == newNode->songId) {
-                newNode->songId += 2; // Ensure unique ID
+            A3Song *temp = *headLL;
+            while (temp != NULL) {
+                if (temp->songId == newNode->songId) {
+                    songIdIsNotUnique == 1; // Ensure unique ID
+                    newNode->songId = strlen(token) + (rand() % 1000) + 1;
+                    break;
+                }
+                else {
+                    songIdIsNotUnique == 0;
+                }
+                temp = temp->nextSong;
             }
-            temp = temp->nextSong;
+            if (temp == NULL) {
+                break;
+            }
         }
 
         for (int j = 0; j < 21; j++) {

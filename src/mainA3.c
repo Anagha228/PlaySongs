@@ -1,12 +1,12 @@
 #include "../include/givenA3.h"
 
-int main() {
+int main(int argc, char **argv) {
     A3Song *headLL = NULL;
     char choice[100];
     int beginOrEnd;
     int x=0;
     int songId;
-    char fileName[MAX_LENGTH] = "MusicalTunes.csv";
+    //char fileName[MAX_LENGTH] = argv[1];
     char songName[MAX_LENGTH];
     char noteName[NOTE_LENGTH];
     int counter;
@@ -33,7 +33,11 @@ int main() {
         }
         // choices start:-
         if (atoi(choice) == 1) {
-            x = createPlayList(&headLL,fileName);
+            x = createPlayList(&headLL,argv[1]);
+            if (x == -1){
+                return 0;
+            }
+
             printf("Number of songs in the playlist: %d\n", x);
         }
         if (atoi(choice) == 2) {
