@@ -6,7 +6,7 @@ int main(int argc, char **argv) {
     int beginOrEnd;
     int x=0;
     int songId;
-    //char fileName[MAX_LENGTH] = argv[1];
+    char fileName[MAX_LENGTH] = "MusicalTunes.csv";
     char songName[MAX_LENGTH];
     char noteName[NOTE_LENGTH];
     int counter;
@@ -33,7 +33,7 @@ int main(int argc, char **argv) {
         }
         // choices start:-
         if (atoi(choice) == 1) {
-            x = createPlayList(&headLL,argv[1]);
+            x = createPlayList(&headLL,fileName);
             if (x == -1){
                 return 0;
             }
